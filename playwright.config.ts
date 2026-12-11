@@ -31,13 +31,13 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL, 
     /* saucedemo marks elements with data-test, not data-testid */
     testIdAttribute: 'data-test',
     /* ... */
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'retain-on-failure',
-    launchOptions: { slowMo: 3000 },
+    trace: 'on-first-retry',
+    launchOptions: { slowMo: process.env.CI ? 0 : 3000 },
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
