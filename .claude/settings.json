@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx playwright test:*)",
+      "PowerShell(npx playwright test:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./playwright/.auth/**)"
+    ]
+  },
+ "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node .claude/hooks/run-tests.cjs" }
+        ]
+      }
+    ]
+  }
+}
