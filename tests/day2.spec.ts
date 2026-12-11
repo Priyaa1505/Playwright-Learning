@@ -31,7 +31,7 @@ test('add to cart and checkout journey @smoke', async ({ page }) => {
 
   await test.step('2. add the backpack', async () => {
     await inventory.addProduct('Sauce Labs Backpack');
-    await expect(inventory.cartBadge).toHaveText('5');
+    await expect(inventory.cartBadge).toHaveText('1');
   });
 
   await test.step('3. open the cart', async () => {
