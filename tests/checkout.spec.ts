@@ -1,3 +1,5 @@
+// End-to-end checkout flow on Swag Labs: log in, add two items to the cart,
+// complete the order, verify the downloaded order PDF, then log out.
 import { test, expect } from '@playwright/test';
 import { readFile } from 'fs/promises';
 import { LoginPage } from '../pages/LoginPage';
